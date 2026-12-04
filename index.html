@@ -4,10 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>디자인SA · 홈페이지 시안</title>
-<meta property="og:title" content="디자인SA 홈페이지 시안">
-<meta property="og:description" content="DNA LABS가 준비한 디자인SA 홈페이지 시안 A·B·C">
-<meta property="og:image" content="img/mw05.jpg">
+<title>디자인SA 인테리어ㅣ공식 홈페이지</title>
+<meta name="description" content="오래도록 만족할 수 있는 공간을 만듭니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="디자인SA 인테리어">
+<meta property="og:title" content="디자인SA 인테리어ㅣ공식 홈페이지">
+<meta property="og:description" content="오래도록 만족할 수 있는 공간을 만듭니다.">
+<meta property="og:url" content="https://designsa.kr/">
+<meta property="og:image" content="https://designsa.kr/img/mw05.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1333">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -565,7 +572,7 @@ var LP={ds:[['ds06','ds07']],uj:[['uj08','uj09']],mw:[['mw05','mw06'],['mw02','m
 ORDER.forEach(function(id){var p=P[id];p.gallery=p.all.slice();p.light=LP[id]||[];p.ba=[];p.type='아파트'});
 var DEFC=JSON.parse(JSON.stringify({P:P,ORDER:ORDER,DIM:DIM}));
 var UP={},IS_SIAN=/sian\.dnalabs\.kr$/.test(location.hostname)||location.protocol==='file:';
-if(!IS_SIAN)document.title='디자인SA (DESIGN SA) · 서울 마포 인테리어';
+
 /* 메인 '조명 하나로 달라지는 집': 조명 사진이 있는 앞쪽 현장 3곳의 1번 쌍 */
 function mainLights(){var out=[];ORDER.forEach(function(id){var p=P[id];if(out.length<3&&p.light&&p.light.length)out.push([p.light[0][0],p.light[0][1],p.name])});return out}
 /* 관리자에서 저장한 내용(현장·사진)을 홈페이지 데이터에 반영 */
