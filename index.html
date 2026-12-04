@@ -458,6 +458,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .a-center .a-word img{width:100%;height:auto}
 .a-sub{margin-top:clamp(16px,2.2vw,30px);font-size:clamp(15px,1.3vw,19px);letter-spacing:.06em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4)}
 .a-dots{bottom:40px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .a-lead{position:absolute;z-index:2;left:clamp(20px,5.6vw,96px);bottom:clamp(40px,7vh,84px);max-width:min(640px,58vw);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.35);pointer-events:none;word-break:keep-all}
 .a-lead h2{font-size:clamp(26px,2.7vw,44px);font-weight:500;line-height:1.32;letter-spacing:-.01em}
 .a-lead p{margin-top:clamp(18px,3.4vh,40px);font-size:clamp(14px,1.15vw,18px);opacity:.92;line-height:1.6}
@@ -633,7 +634,7 @@ function aReviews(){return '<section class="wrap sec"><div class="eyebrow">Revie
 var V={};
 V.a={
  home:function(){var hs=['mw05',['bl01','bl13','mi03'],'bl09','ds07',['ur05','sr14','uj06'],'mi15'];
-  return '<section class="a-hero" data-slides>'+hs.map(function(k,i){return '<div class="sl'+(i?'':' cur')+(typeof k==='string'?'':' trio')+'">'+(typeof k==='string'?im(k,'디자인SA 시공 현장',null,i<2):k.map(function(x){return im(x,'디자인SA 시공 현장',null,i<2)}).join(''))+'</div>'}).join('')+'<div class="a-center"><h1 class="a-word"><img src="img/word-light.png" alt="DESIGN SA" width="1849" height="188"></h1></div><div class="a-lead"><h2>공간의 가치를 디자인하고,<br>삶의 품격을 완성합니다.</h2><p>일상의 방식과 취향을 담은 오래도록 만족할 수 있는 공간을 만듭니다.</p></div><div class="a-dots">'+hs.map(function(k,i){return '<button aria-label="'+(i+1)+'번째 사진"'+(i?'':' class="on"')+'></button>'}).join('')+'</div></section>'+aTop('')+
+  return '<section class="a-hero" data-slides>'+hs.map(function(k,i){return '<div class="sl'+(i?'':' cur')+(typeof k==='string'?'':' trio')+'">'+(typeof k==='string'?im(k,'디자인SA 시공 현장',null,i<2):k.map(function(x){return im(x,'디자인SA 시공 현장',null,i<2)}).join(''))+'</div>'}).join('')+'<h1 class="vh">디자인SA (DESIGN SA) 인테리어</h1><div class="a-lead"><h2>공간의 가치를 디자인하고,<br>삶의 품격을 완성합니다.</h2><p>일상의 방식과 취향을 담은 오래도록 만족할 수 있는 공간을 만듭니다.</p></div><div class="a-dots">'+hs.map(function(k,i){return '<button aria-label="'+(i+1)+'번째 사진"'+(i?'':' class="on"')+'></button>'}).join('')+'</div></section>'+aTop('')+
   '<section class="wrap sec a-intro"><div class="eyebrow">DESIGN SA · INTERIOR STUDIO</div><q style="margin-top:22px">“꼭 필요한 곳에, 정확하게.”</q><img class="a-logo3d" src="img/logo3d.jpg?v=2" alt="DESIGN SA 입체 간판" width="1254" height="371" loading="lazy"><p>2006년부터 서울 마포 망원동에서 아파트 인테리어를 해 왔습니다.<br>화려함보다 오래 살기 편한 구조와 마감을 먼저 생각합니다.</p></section>'+
   '<section class="wrap sec"><div class="a-head"><div><div class="eyebrow">Works</div><h2 class="t" style="margin-bottom:0">시공 사례</h2></div><a class="more" href="#a-works">ALL WORKS</a></div>'+aFilter()+'<div class="grid" data-list>'+ORDER.slice(0,6).map(function(id){return aTile(P[id])}).join('')+'</div></section>'+
   '<section class="wrap sec"><div class="eyebrow">Lighting</div><h2 class="t">조명 하나로 달라지는 집</h2><div class="lights">'+mainLights().map(function(l){return lt(l,l[2])}).join('')+'</div><p class="strip-hint" style="margin-top:12px">사진에 마우스를 올리면(휴대폰은 꾹 누르면) 조명이 켜집니다. 전구 버튼으로 켠 채로 둘 수 있습니다.</p></section>'+
