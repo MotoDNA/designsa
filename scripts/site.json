@@ -1,0 +1,29 @@
+{
+  "origin": "https://designsa.kr",
+  "name": "디자인SA",
+  "alternateName": ["DESIGN SA", "디자인 SA", "디자인SA 인테리어"],
+  "founder": "김형준",
+  "foundingDate": "2006-05-29",
+  "telephone": "+82-2-335-0086",
+  "telDisplay": "02-335-0086",
+  "mobileDisplay": "010-3252-0086",
+  "fax": "02-324-2530",
+  "email": "design_sa_@naver.com",
+  "streetAddress": "월드컵로29길 27, 1층",
+  "addressLocality": "마포구",
+  "addressRegion": "서울특별시",
+  "postalCode": "",
+  "neighborhood": "망원동",
+  "areaServed": ["서울특별시"],
+  "sameAs": [
+    "https://blog.naver.com/design_sa_",
+    "https://www.instagram.com/design_sa_interior",
+    "https://ohou.se/experts/myhome/11826752"
+  ],
+  "verify": {
+    "google": "",
+    "naver": "",
+    "bing": ""
+  },
+  "indexnowKey": "1f62dde1226e847b5ac1bd133b5eba3a"
+}

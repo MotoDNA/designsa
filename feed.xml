@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>디자인SA 블로그</title>
+<link href="https://designsa.kr/blog/"/>
+<link rel="self" href="https://designsa.kr/feed.xml"/>
+<id>https://designsa.kr/blog/</id>
+<updated>2026-12-05T00:00:00+09:00</updated>
+<author><name>디자인SA</name></author>
+<entry><title>서울 아파트 전체 리모델링 비용, 디자인SA 계약 15건으로 본 평형별 예산</title><link href="https://designsa.kr/blog/remodeling-cost-by-size/"/><id>https://designsa.kr/blog/remodeling-cost-by-size/</id><published>2026-12-05T00:00:00+09:00</published><updated>2026-12-05T00:00:00+09:00</updated><summary>디자인SA 계약 고객 15명 중 10명이 3,000만~5,000만원 구간으로 전체 리모델링을 했습니다(2026년 12월 기준).</summary></entry>
+</feed>
