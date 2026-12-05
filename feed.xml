@@ -1,10 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
 <title>디자인SA 블로그</title>
-<link href="https://designsa.kr/blog/"/>
-<link rel="self" href="https://designsa.kr/feed.xml"/>
-<id>https://designsa.kr/blog/</id>
-<updated>2026-12-05T00:00:00+09:00</updated>
-<author><name>디자인SA</name></author>
-<entry><title>서울 아파트 전체 리모델링 비용, 디자인SA 계약 15건으로 본 평형별 예산</title><link href="https://designsa.kr/blog/remodeling-cost-by-size/"/><id>https://designsa.kr/blog/remodeling-cost-by-size/</id><published>2026-12-05T00:00:00+09:00</published><updated>2026-12-05T00:00:00+09:00</updated><summary>디자인SA 계약 고객 15명 중 10명이 3,000만~5,000만원 구간으로 전체 리모델링을 했습니다(2026년 12월 기준).</summary></entry>
-</feed>
+<link>https://designsa.kr/blog/</link>
+<description>디자인SA 인테리어 시공 기록과 비용 자료</description>
+<language>ko</language>
+<atom:link href="https://designsa.kr/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>서울 아파트 전체 리모델링 비용, 디자인SA 계약 15건으로 본 평형별 예산</title>
+<link>https://designsa.kr/blog/remodeling-cost-by-size/</link>
+<guid isPermaLink="true">https://designsa.kr/blog/remodeling-cost-by-size/</guid>
+<pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+<author>design_sa_@naver.com (디자인SA)</author>
+<description><![CDATA[<article>
+<p class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a></p>
+<h1>서울 아파트 전체 리모델링 비용, 디자인SA 계약 15건으로 본 평형별 예산</h1>
+<p class="meta">디자인SA · 2026-12-05 작성 · 자료 기준일 2026-12-05</p>
+<p class="answer">디자인SA 계약 고객 15명 중 10명이 3,000만~5,000만원 구간으로 전체 리모델링을 했습니다(2026년 12월 기준).</p>
+<h2>평형별 예산 구간 (건수)</h2>
+<p>디자인SA가 오늘의집을 통해 받은 계약 고객 리뷰 15건(시공 2020년 11월~2026년 6월)의 평형과 예산 구간을 셌습니다. 예산 구간은 고객이 리뷰를 쓸 때 직접 고른 값입니다.</p>
+<table><thead><tr><th>평형</th><th>500만~1,000만원</th><th>1,000만~2,000만원</th><th>2,000만~3,000만원</th><th>3,000만~5,000만원</th><th>1억원 이상</th><th>합계</th></tr></thead><tbody><tr><th>10평대</th><td>1</td><td>2</td><td>–</td><td>–</td><td>–</td><td>3</td></tr><tr><th>20평대</th><td>–</td><td>–</td><td>1</td><td>4</td><td>–</td><td>5</td></tr><tr><th>30평대</th><td>–</td><td>–</td><td>–</td><td>6</td><td>1</td><td>7</td></tr><tr><th>전체</th><td>1</td><td>2</td><td>1</td><td>10</td><td>1</td><td>15</td></tr></tbody></table>
+<h2>30평대는 7건 중 6건이 3,000만~5,000만원이었습니다</h2>
+<p>디자인SA 30평대 전체 리모델링 7건 가운데 6건이 3,000만~5,000만원 구간, 1건(2025년 영등포구 아파트)이 1억원 이상 구간이었습니다(2026년 12월 기준).</p>
+<h2>20평대는 5건 중 4건이 3,000만~5,000만원이었습니다</h2>
+<p>디자인SA 20평대 전체 리모델링 5건 가운데 4건이 3,000만~5,000만원 구간, 1건(2021년 은평구 아파트)이 2,000만~3,000만원 구간이었습니다(2026년 12월 기준).</p>
+<h2>10평대는 3건 모두 2,000만원 아래였습니다</h2>
+<p>디자인SA 10평대 리모델링 3건은 1,000만~2,000만원 구간 2건, 500만~1,000만원 구간 1건이었습니다(2026년 12월 기준).</p>
+<h2>리뷰 15건 전체 목록</h2>
+<table><thead><tr><th>시공 시기</th><th>지역(서울)</th><th>형태</th><th>평형</th><th>예산 구간</th></tr></thead><tbody><tr><td>2026.06</td><td>마포구</td><td>아파트</td><td>30평대</td><td>3,000만~5,000만원</td></tr><tr><td>2025.02</td><td>강서구</td><td>아파트</td><td>30평대</td><td>3,000만~5,000만원</td></tr><tr><td>2025.10</td><td>서대문구</td><td>아파트</td><td>30평대</td><td>3,000만~5,000만원</td></tr><tr><td>2025.08</td><td>영등포구</td><td>아파트</td><td>30평대</td><td>1억원 이상</td></tr><tr><td>2025.08</td><td>마포구</td><td>아파트</td><td>10평대</td><td>1,000만~2,000만원</td></tr><tr><td>2023.07</td><td>마포구</td><td>아파트</td><td>20평대</td><td>3,000만~5,000만원</td></tr><tr><td>2022.12</td><td>마포구</td><td>빌라</td><td>10평대</td><td>1,000만~2,000만원</td></tr><tr><td>2022.07</td><td>은평구</td><td>아파트</td><td>20평대</td><td>3,000만~5,000만원</td></tr><tr><td>2022.07</td><td>서대문구</td><td>아파트</td><td>30평대</td><td>3,000만~5,000만원</td></tr><tr><td>2021.12</td><td>은평구</td><td>아파트</td><td>20평대</td><td>2,000만~3,000만원</td></tr><tr><td>2021.11</td><td>서대문구</td><td>아파트</td><td>20평대</td><td>3,000만~5,000만원</td></tr><tr><td>2021.10</td><td>마포구</td><td>아파트</td><td>10평대</td><td>500만~1,000만원</td></tr><tr><td>2021.04</td><td>서대문구</td><td>빌라</td><td>30평대</td><td>3,000만~5,000만원</td></tr><tr><td>2021.05</td><td>용산구</td><td>빌라</td><td>20평대</td><td>3,000만~5,000만원</td></tr><tr><td>2020.11</td><td>마포구</td><td>아파트</td><td>30평대</td><td>3,000만~5,000만원</td></tr></tbody></table>
+<h2>이 자료를 볼 때 알아 둘 점</h2>
+<ul><li>예산은 정확한 금액이 아니라 고객이 고른 구간입니다.</li><li>시공 시기가 2020년부터 2026년까지 걸쳐 있어 자재비·인건비 차이가 있습니다.</li><li>리뷰마다 공사 범위(확장, 가구, 욕실 개수 등)가 다릅니다. 정확한 비용은 현장 실측 뒤 견적으로 확인할 수 있습니다.</li></ul>
+<h2>자주 묻는 질문</h2>
+<h3>30평대 아파트 전체 리모델링은 디자인SA에서 얼마였나요?</h3><p>디자인SA 오늘의집 계약 리뷰 중 30평대 7건은 6건이 3,000만~5,000만원 구간, 1건이 1억원 이상 구간이었습니다(2026년 12월 기준).</p><h3>20평대 아파트·빌라 전체 리모델링은 얼마였나요?</h3><p>디자인SA 오늘의집 계약 리뷰 중 20평대 5건은 4건이 3,000만~5,000만원 구간, 1건이 2,000만~3,000만원 구간이었습니다(2026년 12월 기준).</p><h3>10평대 집은 얼마였나요?</h3><p>디자인SA 오늘의집 계약 리뷰 중 10평대 3건은 2건이 1,000만~2,000만원 구간, 1건이 500만~1,000만원 구간이었습니다(2026년 12월 기준).</p>
+<p class="src">출처: <a href="https://o2o.ohou.se/partner/myhome/11826752?type=reviews" rel="noopener">오늘의집 디자인 SA 시공리뷰</a> (수집일 2026-12-05)</p>
+<h2>함께 보기</h2>
+<ul><li><a href="/about/">디자인SA 소개와 자주 묻는 질문</a></li><li><a href="/works/">평형별 시공 사례</a></li><li><a href="/contact/">상담 신청</a></li></ul>
+</article>]]></description>
+</item>
+</channel>
+</rss>

@@ -68,7 +68,7 @@ def head_set(doc, path, title, desc, image=None, extra='', robots=None):
     if image:
         doc = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s">' % e(image), doc, count=1)
         doc = re.sub(r'<meta property="og:image:width" content="[^"]*">\n<meta property="og:image:height" content="[^"]*">\n', '', doc, count=1)
-    add = '<link rel="canonical" href="%s">\n<meta property="og:locale" content="ko_KR">\n<link rel="alternate" type="application/atom+xml" title="디자인SA 블로그" href="%s/feed.xml">\n%s\n%s\n' % (e(url), O, verify_meta(), extra)
+    add = '<link rel="canonical" href="%s">\n<meta property="og:locale" content="ko_KR">\n<link rel="alternate" type="application/rss+xml" title="디자인SA 블로그" href="%s/feed.xml">\n%s\n%s\n' % (e(url), O, verify_meta(), extra)
     doc = doc.replace('<meta name="twitter:card"', add + '<meta name="twitter:card"', 1)
     return doc
 
@@ -200,7 +200,7 @@ def static_page(path, title, desc, body, ldtag):
 <meta property="og:url" content="{O}{path}">
 <meta property="og:image" content="{O}/img/mw05.jpg">
 <meta property="og:locale" content="ko_KR">
-<link rel="alternate" type="application/atom+xml" title="디자인SA 블로그" href="{O}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="디자인SA 블로그" href="{O}/feed.xml">
 {verify_meta()}
 {ldtag}
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -291,9 +291,15 @@ async def main():
     bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Yeti', 'Bingbot']
     write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /apps-script/\nDisallow: /scripts/\n\n' +
           ''.join('User-agent: %s\nAllow: /\nDisallow: /admin\n\n' % b for b in bots) + 'Sitemap: %s/sitemap.xml\n' % O)
-    write('feed.xml', '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<title>디자인SA 블로그</title>\n<link href="%s/blog/"/>\n<link rel="self" href="%s/feed.xml"/>\n<id>%s/blog/</id>\n<updated>%sT00:00:00+09:00</updated>\n<author><name>디자인SA</name></author>\n' % (O, O, O, max(p['dateModified'] for p in POSTS)) +
-          ''.join('<entry><title>%s</title><link href="%s/blog/%s/"/><id>%s/blog/%s/</id><published>%sT00:00:00+09:00</published><updated>%sT00:00:00+09:00</updated><summary>%s</summary></entry>\n' % (
-              e(p['title']), O, p['slug'], O, p['slug'], p['datePublished'], p['dateModified'], e(p['answer'])) for p in POSTS) + '</feed>\n')
+    def rfc822(d):
+        return datetime.datetime.strptime(d, '%Y-%m-%d').strftime('%a, %d %b %Y 09:00:00 +0900')
+    def full(p):
+        b = blog_page(p)
+        b = b[b.index('<article>'):b.index('</article>') + 10]
+        return '<![CDATA[' + b.replace(']]>', ']]&gt;') + ']]>'
+    write('feed.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>디자인SA 블로그</title>\n<link>%s/blog/</link>\n<description>디자인SA 인테리어 시공 기록과 비용 자료</description>\n<language>ko</language>\n<atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n<lastBuildDate>%s</lastBuildDate>\n' % (O, O, rfc822(max(p['dateModified'] for p in POSTS))) +
+          ''.join('<item>\n<title>%s</title>\n<link>%s/blog/%s/</link>\n<guid isPermaLink="true">%s/blog/%s/</guid>\n<pubDate>%s</pubDate>\n<author>%s (디자인SA)</author>\n<description>%s</description>\n</item>\n' % (
+              e(p['title']), O, p['slug'], O, p['slug'], rfc822(p['datePublished']), S['email'], full(p)) for p in POSTS) + '</channel>\n</rss>\n')
     write(S['indexnowKey'] + '.txt', S['indexnowKey'])
     write('llms.txt', '\n'.join([
         '# 디자인SA (DESIGN SA) 인테리어', '',
