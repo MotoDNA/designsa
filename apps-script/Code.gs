@@ -79,6 +79,8 @@ function resetPasswordFromSheet() {
 function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || 'content';
   if (action === 'content') return out_(readContent_());
+  if (action === 'blog') return out_(blogList_());
+  if (action === 'blogpost') return out_(blogPost_(e.parameter.no));
   return out_({ ok: true, service: 'designsa' });
 }
 
@@ -358,3 +360,66 @@ function digits_(s) { return String(s).replace(/[^0-9]/g, ''); }
 function safe_(s) { s = clean_(s); return /^[=+\-@]/.test(s) ? "'" + s : s; }
 function hex_(b) { return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join(''); }
 
+
+/* ---------------- 네이버 블로그 글 가져오기 (홈페이지 BLOG 메뉴) ---------------- */
+var BLOG_ID = 'design_sa_';
+function blogFetch_(url) {
+  var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true,
+    headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' } });
+  if (r.getResponseCode() !== 200) throw new Error('blog ' + r.getResponseCode());
+  return r.getContentText('UTF-8');
+}
+function ent_(s) {
+  return String(s || '').replace(/&#x([0-9a-f]+);/gi, function (_, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function (_, d) { return String.fromCharCode(+d); })
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+}
+function strip_(h) { return ent_(String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[​﻿]/g, '').replace(/[ \t]+\n/g, '\n').trim(); }
+function bimg_(u) { u = ent_(u); return /pstatic\.net/.test(u) ? u.replace(/\?type=[^&]*/, '') + '?type=w966' : u; }
+function blogList_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('blogList');
+  if (hit) return JSON.parse(hit);
+  try {
+    var x = blogFetch_('https://rss.blog.naver.com/' + BLOG_ID + '.xml');
+    var items = XmlService.parse(x).getRootElement().getChild('channel').getChildren('item').map(function (it) {
+      var link = it.getChildText('link') || '', no = (link.match(/(\d{9,})/) || [])[1] || '', desc = it.getChildText('description') || '';
+      var img = (desc.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] || '';
+      return { no: no, title: strip_(it.getChildText('title')), date: Utilities.formatDate(new Date(it.getChildText('pubDate')), 'Asia/Seoul', 'yyyy.MM.dd'),
+        cat: strip_(it.getChildText('category') || ''), sum: strip_(desc).replace(/\s+/g, ' ').slice(0, 140), img: img ? bimg_(img) : '' };
+    }).filter(function (i) { return i.no; });
+    var out = { ok: true, items: items, at: new Date().toISOString() };
+    cache.put('blogList', JSON.stringify(out), 1800);
+    return out;
+  } catch (err) { return { ok: false, error: String(err) }; }
+}
+function blogPost_(no) {
+  no = String(no || '');
+  if (!/^\d{9,20}$/.test(no)) return { ok: false, error: 'bad_no' };
+  var cache = CacheService.getScriptCache(), key = 'bp' + no, hit = cache.get(key);
+  if (hit) return JSON.parse(hit);
+  try {
+    var h = blogFetch_('https://m.blog.naver.com/PostView.naver?blogId=' + BLOG_ID + '&logNo=' + no);
+    var title = ent_((h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '').replace(/\s*:\s*네이버 블로그\s*$/, '');
+    var i = h.indexOf('se-main-container'), body = i >= 0 ? h.slice(i) : h.slice(Math.max(0, h.indexOf('postViewArea')));
+    var end = body.search(/class="[^"]*(comment_area|post_footer_contents|btn_post_area|wrap_postcomment)/);
+    if (end > 0) body = body.slice(0, end);
+    var blocks = [], re = /<img\b[^>]*>|<p\b[^>]*class="[^"]*se-text-paragraph[^"]*"[^>]*>([\s\S]*?)<\/p>|<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi, m;
+    while ((m = re.exec(body))) {
+      if (m[0].charAt(1).toLowerCase() === 'i') {
+        var src = (m[0].match(/data-lazy-src="([^"]+)"/) || m[0].match(/\ssrc="([^"]+)"/) || [])[1] || '';
+        if (!/(postfiles|blogfiles|mblogthumb-phinf|blogpfthumb)\.pstatic\.net/.test(src) || /storep|sticker|blogpfthumb/.test(src)) continue;
+        src = bimg_(src);
+        if (!blocks.length || blocks[blocks.length - 1].v !== src) blocks.push({ t: 'img', v: src });
+      } else {
+        var tx = strip_(m[1] != null ? m[1] : m[2]);
+        if (tx) blocks.push({ t: m[2] != null ? 'h' : 'p', v: tx.slice(0, 3000) });
+        else if (blocks.length && blocks[blocks.length - 1].t !== 'br') blocks.push({ t: 'br' });
+      }
+      if (blocks.length > 400) break;
+    }
+    var out = { ok: true, no: no, title: title, blocks: blocks, link: 'https://blog.naver.com/' + BLOG_ID + '/' + no };
+    var js = JSON.stringify(out);
+    if (js.length < 90000) cache.put(key, js, 21600);
+    return out;
+  } catch (err) { return { ok: false, error: String(err) }; }
+}

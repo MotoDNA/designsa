@@ -228,7 +228,7 @@ footer{{border-top:1px solid #E6E1D8;padding:28px clamp(20px,4vw,56px);font-size
 
 
 async def main():
-    pages = ['/', '/about/', '/works/', '/contact/', '/insta/']
+    pages = ['/', '/about/', '/works/', '/contact/', '/insta/', '/naver-blog/']
     # 현장 목록은 화면 원본에서 읽는다
     _, data = await prerender(['/'])
     ids = data['order']
@@ -251,6 +251,7 @@ async def main():
                       '디자인SA 인테리어 상담 신청. 전화 02-335-0086, 휴대폰 010-3252-0086, 서울특별시 마포구 월드컵로29길 27, 1층(망원동). 단지명과 평형을 남겨 주시면 연락드립니다.', None,
                       ld(crumbs(('홈', '/'), ('상담 신청', '/contact/')), {"@type": "ContactPage", "@id": O + '/contact/#page', "url": O + '/contact/', "about": {"@id": ORG_ID}})),
         '/insta/': ('인스타그램 | 디자인SA 인테리어', '디자인SA 인스타그램(@design_sa_interior) 최근 게시물입니다.', None, ld(), ),
+        '/naver-blog/': ('블로그 | 디자인SA 인테리어', '디자인SA 네이버 블로그(blog.naver.com/design_sa_) 최근 글입니다.', None, ld(), ),
     }
     # about: FAQ는 화면에 보이는 문구(FAQ_A)와 똑같이
     faq = json.loads(re.search(r'var FAQ_A=(\[.*?\]);\n', SRC).group(1))
@@ -269,7 +270,7 @@ async def main():
                 "description": p['line'], "image": img_abs(p['img']), "isPartOf": {"@id": O + '/#website'}, "publisher": {"@id": ORG_ID}}))
     for path, inner in html_by.items():
         t, d, im, l = meta[path]
-        doc = head_set(SRC, path, t, d, im, l, robots='noindex,follow' if path == '/insta/' else None)
+        doc = head_set(SRC, path, t, d, im, l, robots='noindex,follow' if path in ('/insta/', '/naver-blog/') else None)
         write((path.strip('/') + '/index.html') if path != '/' else 'index.html', fill(doc, inner))
     write('404.html', head_set(SRC, '/', '페이지를 찾을 수 없습니다 | 디자인SA', '디자인SA 인테리어', robots='noindex'))
     # blog
@@ -279,7 +280,7 @@ async def main():
     # sitemap (lastmod = 내용이 바뀐 날)
     lm_path = os.path.join(ROOT, 'scripts/lastmod.json')
     lm = json.load(open(lm_path)) if os.path.exists(lm_path) else {}
-    urls = [p for p in pages if p != '/insta/'] + ['/blog/'] + ['/blog/%s/' % p['slug'] for p in POSTS]
+    urls = [p for p in pages if p not in ('/insta/', '/naver-blog/')] + ['/blog/'] + ['/blog/%s/' % p['slug'] for p in POSTS]
     for u in urls:
         f = os.path.join(ROOT, (u.strip('/') + '/index.html') if u != '/' else 'index.html')
         txt = re.sub(r'<script.*?</script>|<style.*?</style>', '', open(f, encoding='utf-8').read(), flags=re.S)
