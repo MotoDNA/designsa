@@ -628,7 +628,7 @@ var P={
 };
 var ORDER=["dw", "mi", "ds", "dm", "mw", "uj", "ur", "dr", "bl", "pa", "sr", "sp", "sk", "dg", "gr", "dt"];
 var LP={"dw":[["dw126","dw125"]],"mi":[["mi075","mi034"],["mi102","mi010"],["mi017","mi089"]],"mw":[["mw002","mw064"],["mw089","mw091"],["mw107","mw046"]],"dr":[["dr029","dr027"]],"pa":[["pa051","pa050"],["pa054","pa055"],["pa052","pa006"]],"sr":[["sr072","sr016"]],"sp":[["sp040","sp070"],["sp010","sp009"],["sp107","sp136"]]};
-ORDER.forEach(function(id){var p=P[id];p.gallery=p.all.slice();p.light=LP[id]||[];p.ba=[];p.type='아파트'});
+ORDER.forEach(function(id){var p=P[id],lk={};(LP[id]||[]).forEach(function(l){lk[l[0]]=lk[l[1]]=1});p.gallery=p.all.filter(function(k){return !lk[k]});p.light=LP[id]||[];p.ba=[];p.type='아파트'});
 var DEFC=JSON.parse(JSON.stringify({P:P,ORDER:ORDER,DIM:DIM}));
 var UP={},IS_SIAN=/sian\.dnalabs\.kr$/.test(location.hostname)||location.protocol==='file:';
 
