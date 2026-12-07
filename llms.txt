@@ -20,14 +20,22 @@
 - [블로그](https://designsa.kr/blog/): 시공 기록과 비용 자료
 
 ## 시공 사례
-- [망원 동원데자뷰 40평](https://designsa.kr/works/mw/): 우드 톤 바닥과 화이트 주방으로 밝게 정리한 40평
-- [당산 동부센트레빌 35평](https://designsa.kr/works/ds/): 화이트와 우드로 완성한 고급스러운 리모델링
-- [불광 미성아파트 44평](https://designsa.kr/works/mi/): 화이트와 우드 디테일로 완성한 미니멀한 디자인
-- [불광 롯데캐슬 33평](https://designsa.kr/works/bl/): 웜톤으로 완성한 미니멀 아파트 인테리어
-- [우장산아이파크e편한세상 32평](https://designsa.kr/works/uj/): 우드 바닥과 라인 조명으로 정돈한 거실
+- [서대문 DMC두산위브 32평](https://designsa.kr/works/dw/): 화이트 바탕에 우드 아일랜드 주방으로 정리한 32평
+- [은평 미성아파트 40평](https://designsa.kr/works/mi/): 화이트와 우드 디테일로 완성한 미니멀한 디자인
+- [당산 동부센트레빌 32평](https://designsa.kr/works/ds/): 화이트와 우드로 완성한 고급스러운 리모델링
 - [DMC래미안e편한세상 33평](https://designsa.kr/works/dm/): 밝은 우드와 화이트로 완성한 리모델링
+- [망원 동원데자뷰 40평](https://designsa.kr/works/mw/): 우드 톤 바닥과 화이트 주방으로 밝게 정리한 40평
+- [우장산아이파크e편한세상 32평](https://designsa.kr/works/uj/): 우드 바닥과 라인 조명으로 정돈한 거실
+- [망원 우림아파트 30평](https://designsa.kr/works/ur/): 그레이지 벽과 간접조명으로 차분하게
+- [망원 대림2차 30평](https://designsa.kr/works/dr/): 그레이 타일 바닥과 라인 조명으로 정돈한 30평
+- [불광 롯데캐슬 30평](https://designsa.kr/works/bl/): 웜톤으로 완성한 미니멀 아파트 인테리어
+- [마포 펠리스아트빌 34평](https://designsa.kr/works/pa/): 밝은 그레이 타일과 화이트 주방의 34평
 - [은평뉴타운 상림마을 41평](https://designsa.kr/works/sr/): 밝은 타일 바닥과 라인 조명의 화이트 하우스
-- [마포 우림아파트 32평](https://designsa.kr/works/ur/): 그레이지 벽과 간접조명으로 차분하게
+- [영등포 삼익플라주 33평](https://designsa.kr/works/sp/): 그레이지 톤 벽과 라인 조명으로 차분하게 정리한 33평
+- [충정로 SK뷰 33평](https://designsa.kr/works/sk/): 간접조명 천장과 화이트 톤으로 밝게 정리한 33평
+- [마포 대상3차 34평](https://designsa.kr/works/dg/): 화이트 톤 거실과 다이닝을 나눠 쓴 34평
+- [망원 강림스위트빌 29평](https://designsa.kr/works/gr/): 밝은 바닥과 라인 조명으로 깔끔하게 정리한 29평
+- [동탄역센트럴푸르지오 26평](https://designsa.kr/works/dt/): 우드 포인트 벽과 화이트 주방의 26평
 
 ## 자료 (1차 출처)
 - [서울 아파트 전체 리모델링 비용, 디자인SA 계약 15건으로 본 평형별 예산](https://designsa.kr/blog/remodeling-cost-by-size/): 디자인SA 계약 고객 15명 중 10명이 3,000만~5,000만원 구간으로 전체 리모델링을 했습니다(2026년 12월 기준).

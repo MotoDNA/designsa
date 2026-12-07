@@ -23,7 +23,7 @@ ORG_ID = O + '/#org'
 ORG = {
     "@type": "HomeAndConstructionBusiness", "@id": ORG_ID,
     "name": S['name'], "alternateName": S['alternateName'], "url": O + '/',
-    "logo": O + '/img/logo2-dark.png', "image": O + '/img/mw05.jpg',
+    "logo": O + '/img/logo2-dark.png', "image": O + '/img/sp106.jpg',
     "telephone": S['telephone'], "email": S['email'],
     "founder": {"@type": "Person", "name": S['founder']}, "foundingDate": S['foundingDate'],
     "address": {"@type": "PostalAddress", "streetAddress": S['streetAddress'],
@@ -95,7 +95,7 @@ async def prerender(paths):
 
     out, data = {}, None
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=__import__('os').environ.get('CHROME_PATH') or None)
         c = await b.new_context(viewport={'width': 1440, 'height': 900})
         await c.route(O + '/**', route)
         pg = await c.new_page()
@@ -170,7 +170,7 @@ def blog_page(post):
            {"@type": "BlogPosting", "@id": O + '/blog/%s/#post' % post['slug'], "headline": post['title'],
             "description": post['description'], "datePublished": post['datePublished'], "dateModified": post['dateModified'],
             "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "inLanguage": "ko-KR",
-            "mainEntityOfPage": O + '/blog/%s/' % post['slug'], "image": O + '/img/mw05.jpg',
+            "mainEntityOfPage": O + '/blog/%s/' % post['slug'], "image": O + '/img/sp106.jpg',
             "isBasedOn": [s['url'] for s in post['sources']]},
            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in post['faq']]}]
     return static_page('/blog/%s/' % post['slug'], post['title'] + ' | 디자인SA', post['description'], body, ld(*LDs))
@@ -198,7 +198,7 @@ def static_page(path, title, desc, body, ldtag):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{O}{path}">
-<meta property="og:image" content="{O}/img/mw05.jpg">
+<meta property="og:image" content="{O}/img/sp106.jpg">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="디자인SA 블로그" href="{O}/feed.xml">
 {verify_meta()}
