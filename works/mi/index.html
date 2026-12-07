@@ -391,6 +391,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nb-card h3{margin:6px 0 8px;font-size:18px;font-weight:600;line-height:1.45;word-break:keep-all}
 .nb-card p{margin:0;font-size:14px;line-height:1.7;color:#6B6358;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .nb-st{margin-top:30px;color:#6B6358}
+.nb-news{margin-top:30px;border-top:1px solid #1C1A18}
+.nb-news-h{font-size:12px;letter-spacing:.14em;color:#8A8278;padding:14px 0 6px}
+.nb-nrow{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:24px;row-gap:4px;padding:16px 0;border-bottom:1px solid #E5E0D8;color:inherit;text-decoration:none}
+.nb-nrow small{grid-row:1/3;font-size:13px;color:#8A8278;padding-top:2px}
+.nb-nrow b{font-size:16px;font-weight:600;word-break:keep-all}
+.nb-nrow span{font-size:14px;color:#6B6358;line-height:1.6;word-break:keep-all}
+.nb-nrow:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.nb-nrow{grid-template-columns:1fr}.nb-nrow small{grid-row:auto}}
 .nb-post{max-width:780px;margin:0 auto}
 .nb-post h1{font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.4;margin:10px 0 8px;word-break:keep-all}
 .nb-post .meta{font-size:13px;color:#8A8278;margin-bottom:34px}
@@ -904,7 +912,8 @@ function nbImg(u){u=String(u||'').replace('//blogthumb.pstatic.net/','//mblogthu
 function nbGet(q){return fetch(API_URL+'?action='+q).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function nbList(){var el=document.getElementById('nbBox');if(!el)return;
  var draw=function(j){var b=document.getElementById('nbBox');if(!b)return;if(!j||!j.ok||!j.items||!j.items.length){b.innerHTML='<p class="nb-st">블로그 글을 불러오지 못했어요. <a href="'+BLOG+'" target="_blank" rel="noopener">네이버 블로그에서 보기 ↗</a></p>';return}
-  b.innerHTML='<div class="nb-grid">'+j.items.map(function(x){return '<a class="nb-card" href="#a-nblog-'+x.no+'"><div class="im">'+(x.img?'<img src="'+nbEsc(nbImg(x.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</div><small>'+nbEsc(x.date)+(x.cat?' · '+nbEsc(x.cat):'')+'</small><h3>'+nbEsc(x.title)+'</h3><p>'+nbEsc(x.sum)+'</p></a>'}).join('')+'</div>'};
+  var news=j.items.filter(function(x){return !x.img}),posts=j.items.filter(function(x){return x.img});
+  b.innerHTML=(news.length?'<div class="nb-news"><div class="nb-news-h">NEWS · 안내</div>'+news.map(function(x){return '<a class="nb-nrow" href="#a-nblog-'+x.no+'"><small>'+nbEsc(x.date)+'</small><b>'+nbEsc(x.title)+'</b><span>'+nbEsc(String(x.sum||'').slice(0,90))+(String(x.sum||'').length>90?'…':'')+'</span></a>'}).join('')+'</div>':'')+'<div class="nb-grid">'+posts.map(function(x){return '<a class="nb-card" href="#a-nblog-'+x.no+'"><div class="im">'+(x.img?'<img src="'+nbEsc(nbImg(x.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</div><small>'+nbEsc(x.date)+(x.cat?' · '+nbEsc(x.cat):'')+'</small><h3>'+nbEsc(x.title)+'</h3><p>'+nbEsc(x.sum)+'</p></a>'}).join('')+'</div>'};
  if(NB){draw(NB);return}
  if(!API_URL){draw(null);return}
  nbGet('blog').then(function(j){if(j&&j.ok)NB=j;draw(j)}).catch(function(){draw(null)})}
@@ -917,7 +926,7 @@ function nbPost(no){var el=document.getElementById('nbBox');if(!el)return;
    '<div class="nb-foot"><a class="btn" href="#a-nblog">← 블로그 목록</a><a class="btn" href="'+nbEsc(j.link)+'" target="_blank" rel="noopener">네이버 블로그에서 보기 ↗</a></div>'}).catch(function(){var b=document.getElementById('nbBox');if(b)b.innerHTML='<p class="nb-st">인터넷 연결이 불안정해요. 잠시 뒤 다시 열어 주세요.</p>'})}
 V.a.nblog=function(no){no=/^\d{9,20}$/.test(no||'')?no:'';setTimeout(function(){no?nbPost(no):nbList()},0);
  if(no)return aTop('nblog',true)+'<section class="wrap sec" style="padding-top:60px"><article class="nb-post" id="nbBox"><p class="nb-st">글을 불러오는 중…</p></article></section>'+foot(true);
- return aTop('nblog',true)+'<section class="wrap sec" style="padding-top:60px"><div class="eyebrow">Blog</div><h2 class="t">블로그</h2><p class="lead" style="margin-top:8px">현장 이야기와 공사 과정을 네이버 블로그에 올리고 있어요. 새 글은 자동으로 이곳에 보입니다.</p><div id="nbBox"><p class="nb-st">블로그 글을 불러오는 중…</p></div><p style="margin-top:36px"><a class="btn" href="'+BLOG+'" target="_blank" rel="noopener">네이버 블로그 바로가기 ↗</a></p></section>'+foot(true)};
+ return aTop('nblog',true)+'<section class="wrap sec" style="padding-top:60px"><div class="eyebrow">Blog</div><h2 class="t">블로그</h2><p class="lead" style="margin-top:8px">현장 이야기와 시공 과정을 블로그에 올리고 있습니다.</p><div id="nbBox"><p class="nb-st">블로그 글을 불러오는 중…</p></div><p style="margin-top:36px"><a class="btn" href="'+BLOG+'" target="_blank" rel="noopener">네이버 블로그 바로가기 ↗</a></p></section>'+foot(true)};
 V.a.insta=function(){return aTop('insta',true)+'<section class="wrap sec" style="padding-top:60px"><div class="eyebrow">Instagram</div><h2 class="t">인스타그램</h2>'+instaBody()+'</section>'+foot(true)};
 V.b.insta=function(){return bTop('insta')+'<section class="wrap" style="padding-top:44px"><h2 class="t">인스타그램</h2><p class="lead">현장 사진과 디테일을 인스타그램에도 올리고 있어요.</p><div class="b-box" style="margin-top:24px">'+instaBody()+'</div></section>'+bCta()+foot()+bDock()};
 V.c.insta=function(){return cTop('insta')+'<section class="wrap" style="padding-top:44px"><h2 class="t">인스타그램</h2>'+instaBody()+'</section>'+cCta()+foot()};
