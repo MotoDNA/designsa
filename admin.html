@@ -231,6 +231,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .lwk .th2{display:flex;gap:4px;flex:1;min-width:0;flex-wrap:wrap}.lwk .th2 img{width:64px;height:44px;object-fit:cover;border-radius:5px;background:#EEE}
 @media(max-width:640px){.lrow{flex-wrap:wrap}.lctl{flex-direction:row;width:100%}.lnew{grid-template-columns:1fr}}
 .wrow{display:flex;align-items:center;gap:12px}.wrow.off{opacity:.55}
+.wrow .ctl{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:auto;gap:6px;margin-left:auto;flex:none}.wrow .ctl .btn{min-width:56px}
 .wt{width:64px;height:64px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#EEE}
 .wn{flex:1;min-width:0}.wn b{font-weight:500}.wn span{font-size:13px;color:#6B6358}
 .tag{display:inline-block;font-size:11px;background:#FBF3E6;color:#6A4B12;border-radius:20px;padding:2px 8px}
@@ -239,7 +240,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .pbig{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#EEE}
 .pbig.empty{display:grid;place-items:center;color:#8A8277;font-size:13px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media(max-width:640px){.pslots,.grid2{grid-template-columns:1fr}.wrow{flex-wrap:wrap}.wrow .ctl{width:100%}}
+@media(max-width:640px){.pslots,.grid2{grid-template-columns:1fr}.wrow{flex-wrap:wrap}.wrow .ctl{margin-left:auto}}
 
 /* 홈페이지와 같은 메뉴 */
 .side .brand .lg{display:block;height:34px;width:auto;margin-bottom:6px}
