@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- frame-guard --><style id="fg">html{display:none}
-.nav,.nav a,.nav a .ko,.nav .cap,.reqbtn{font-family:'Nanum Gothic',sans-serif}
-</style><script>if(self===top){var g=document.getElementById("fg");g.parentNode.removeChild(g);}else{top.location=self.location;}</script><meta name="referrer" content="no-referrer">
+<!-- frame-guard --><style id="fg">html{display:none}</style><script>if(self===top){var g=document.getElementById("fg");g.parentNode.removeChild(g);}else{top.location=self.location;}</script><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -263,6 +261,20 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .reqbtn[aria-current=page]{background:#F1E3C4;border-color:#F1E3C4}
 .reqbtn:focus-visible{outline:2px solid #F1E3C4;outline-offset:2px}
 @media (max-width:720px){.reqwrap{padding:8px 8px 8px 0;display:flex;align-items:center}.reqbtn{min-height:38px;padding:0 14px;font-size:13px;white-space:nowrap}}
+.nav,.nav a,.nav a .ko,.nav .cap,.reqbtn{font-family:'Nanum Gothic',sans-serif}
+.bex-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-top:6px}
+.bex-row figure{margin:0;flex:1 1 0;min-width:0}.bex-row figure.bex-wide{flex-basis:100%;margin-top:6px}
+.bex-row figcaption{font-size:12.5px;color:#6E665C;margin-top:6px;line-height:1.5}
+.bex-ph{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#EEE}
+.bex-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bex-pre{background:repeating-linear-gradient(135deg,#D9D3CA 0 10px,#CFC8BE 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#4A443D}
+.bex-pre span{font-size:14px;font-weight:700}.bex-pre small{font-size:11.5px;line-height:1.5}
+.bex-plus{font-size:22px;color:#A39A8E;flex:none;align-self:flex-start;margin-top:12%}
+.bex-cut{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.bex-bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.35)}
+.bex-t{position:absolute;top:6px;font-size:10px;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}.bex-t.l{left:6px}.bex-t.r{right:6px}
+.bex-sl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media(max-width:720px){.bex-pre small{display:none}.bex-pre span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -662,11 +674,20 @@ function baWire(b,w){
 }
 V.ba=function(b){
   var W=works(),uses={};
+  var EXK='dw127';
   b.innerHTML=
+  '<div class="card bex"><h3>예시 · 이렇게 넣으면 이렇게 나와요</h3>'+
+   '<div class="bex-row"><figure><div class="bex-ph bex-pre"><span>공사 전 사진</span><small>철거 전·공사 전에 찍은 사진<br>(휴대폰 사진도 괜찮아요)</small></div><figcaption>① 공사 전</figcaption></figure>'+
+   '<div class="bex-plus" aria-hidden="true">+</div>'+
+   '<figure><div class="bex-ph"><img src="'+esc(img(EXK))+'" alt="공사 후 사진 예시"></div><figcaption>② 공사 후 · 같은 자리, 같은 방향</figcaption></figure>'+
+   ''+
+   '<figure class="bex-wide"><div class="bex-ph bex-sl" id="bexSl" style="--x:50%"><img src="'+esc(img(EXK))+'" alt=""><div class="bex-pre bex-cut"></div><i class="bex-bar"></i><b class="bex-t l">BEFORE</b><b class="bex-t r">AFTER</b><input type="range" min="0" max="100" value="50" aria-label="예시 비교 막대"></div><figcaption>③ 홈페이지: 막대를 좌우로 밀어 비교 (직접 밀어 보세요)</figcaption></figure></div>'+
+   '<ol class="hint" style="padding-left:18px;margin:12px 0 0"><li>같은 자리에서 <b>같은 방향</b>으로 찍은 공사 전·후 사진 두 장을 준비해 주세요.</li><li>아래 현장 목록에서 「전·후 사진 수정」 → 「새 쌍 올리기」에 이름(예: 거실 · 주방)을 적고 두 장을 고른 뒤 「이 쌍 넣기」를 누릅니다.</li><li>「저장하기」를 누르면 그 현장 상세 페이지의 「공사 전 · 후」에 나와요.</li></ol></div>'+
   '<div class="card"><h3>현장별 공사 전·후 사진</h3><p class="hint">공사 전 사진과 공사 후 사진이 한 쌍으로 비교되는 사진입니다. 「전·후 사진 수정」을 누르면 그 현장의 쌍을 바꾸거나 새로 올릴 수 있어요. 넣은 쌍은 그 현장 상세 페이지의 「공사 전 · 후」에 나와요.</p>'+
   W.map(function(w){var L=baList(w),u=uses[w.id];return '<div class="lwk"><div class="wn"><b>'+esc(w.name||'(현장명 없음)')+'</b> <span>'+L.length+'쌍</span>'+(w.hidden?' <span class="tag">숨김</span>':'')+(u&&!w.hidden?'<br><span style="color:#B45A08">메인: '+esc(u.join(' · '))+'</span>':'')+
     '<div class="th2" style="margin-top:6px">'+(L.length?L.map(function(p){return '<img src="'+esc(img(p[0]))+'" alt=""><img src="'+esc(img(p[1]))+'" alt="" style="box-shadow:0 0 0 2px #7FB2E5">';}).join(''):'<span style="font-size:13px;color:#A39A8E">전·후 사진 없음</span>')+'</div></div>'+
     '<button class="btn sm pri" type="button" data-bw="'+esc(w.id)+'">전·후 사진 수정</button></div>';}).join('')+'</div>';
+  var sl=b.querySelector('#bexSl');if(sl){var ri=sl.querySelector('input');ri.addEventListener('input',function(){sl.style.setProperty('--x',ri.value+'%')});}
   wireChips(b);
   b.querySelectorAll('[data-bw]').forEach(function(x){x.addEventListener('click',function(){GOEDIT=x.dataset.bw;location.hash='#works';});});
   where('','');
