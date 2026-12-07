@@ -900,10 +900,11 @@ function instaBody(){return '<div class="ig-head"><div class="ig-id"><span class
 function loadIG(){if(!document.querySelector('.instagram-media'))return;if(window.instgrm){window.instgrm.Embeds.process();return}if(document.getElementById('igjs'))return;var s=document.createElement('script');s.id='igjs';s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s)}
 var NB=null;
 function nbEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nbImg(u){u=String(u||'').replace('//blogthumb.pstatic.net/','//mblogthumb-phinf.pstatic.net/').replace('//postfiles.pstatic.net/','//mblogthumb-phinf.pstatic.net/');return /pstatic\.net/.test(u)?u.replace(/\?type=[^&]*$/,'')+'?type=w966':u}
 function nbGet(q){return fetch(API_URL+'?action='+q).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function nbList(){var el=document.getElementById('nbBox');if(!el)return;
  var draw=function(j){var b=document.getElementById('nbBox');if(!b)return;if(!j||!j.ok||!j.items||!j.items.length){b.innerHTML='<p class="nb-st">블로그 글을 불러오지 못했어요. <a href="'+BLOG+'" target="_blank" rel="noopener">네이버 블로그에서 보기 ↗</a></p>';return}
-  b.innerHTML='<div class="nb-grid">'+j.items.map(function(x){return '<a class="nb-card" href="#a-nblog-'+x.no+'"><div class="im">'+(x.img?'<img src="'+nbEsc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</div><small>'+nbEsc(x.date)+(x.cat?' · '+nbEsc(x.cat):'')+'</small><h3>'+nbEsc(x.title)+'</h3><p>'+nbEsc(x.sum)+'</p></a>'}).join('')+'</div>'};
+  b.innerHTML='<div class="nb-grid">'+j.items.map(function(x){return '<a class="nb-card" href="#a-nblog-'+x.no+'"><div class="im">'+(x.img?'<img src="'+nbEsc(nbImg(x.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</div><small>'+nbEsc(x.date)+(x.cat?' · '+nbEsc(x.cat):'')+'</small><h3>'+nbEsc(x.title)+'</h3><p>'+nbEsc(x.sum)+'</p></a>'}).join('')+'</div>'};
  if(NB){draw(NB);return}
  if(!API_URL){draw(null);return}
  nbGet('blog').then(function(j){if(j&&j.ok)NB=j;draw(j)}).catch(function(){draw(null)})}
@@ -912,7 +913,7 @@ function nbPost(no){var el=document.getElementById('nbBox');if(!el)return;
  nbGet('blogpost&no='+encodeURIComponent(no)).then(function(j){var b=document.getElementById('nbBox');if(!b)return;
   if(!j||!j.ok){b.innerHTML='<p class="nb-st">글을 불러오지 못했어요. <a href="https://blog.naver.com/design_sa_/'+nbEsc(no)+'" target="_blank" rel="noopener">네이버 블로그에서 보기 ↗</a></p>';return}
   document.title=(j.title||'블로그')+' | 디자인SA 블로그';
-  b.innerHTML='<h1>'+nbEsc(j.title||(it&&it.title)||'')+'</h1><div class="meta">'+(it?nbEsc(it.date)+(it.cat?' · '+nbEsc(it.cat):''):'')+'</div>'+j.blocks.map(function(k){return k.t==='img'?'<img src="'+nbEsc(k.v)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':k.t==='h'?'<h2>'+nbEsc(k.v)+'</h2>':k.t==='br'?'<div class="gap"></div>':'<p>'+nbEsc(k.v)+'</p>'}).join('')+
+  b.innerHTML='<h1>'+nbEsc(j.title||(it&&it.title)||'')+'</h1><div class="meta">'+(it?nbEsc(it.date)+(it.cat?' · '+nbEsc(it.cat):''):'')+'</div>'+j.blocks.map(function(k){return k.t==='img'?'<img src="'+nbEsc(nbImg(k.v))+'" alt="" loading="lazy" referrerpolicy="no-referrer">':k.t==='h'?'<h2>'+nbEsc(k.v)+'</h2>':k.t==='br'?'<div class="gap"></div>':'<p>'+nbEsc(k.v)+'</p>'}).join('')+
    '<div class="nb-foot"><a class="btn" href="#a-nblog">← 블로그 목록</a><a class="btn" href="'+nbEsc(j.link)+'" target="_blank" rel="noopener">네이버 블로그에서 보기 ↗</a></div>'}).catch(function(){var b=document.getElementById('nbBox');if(b)b.innerHTML='<p class="nb-st">인터넷 연결이 불안정해요. 잠시 뒤 다시 열어 주세요.</p>'})}
 V.a.nblog=function(no){no=/^\d{9,20}$/.test(no||'')?no:'';setTimeout(function(){no?nbPost(no):nbList()},0);
  if(no)return aTop('nblog',true)+'<section class="wrap sec" style="padding-top:60px"><article class="nb-post" id="nbBox"><p class="nb-st">글을 불러오는 중…</p></article></section>'+foot(true);

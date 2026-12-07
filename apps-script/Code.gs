@@ -375,7 +375,7 @@ function ent_(s) {
     .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
 }
 function strip_(h) { return ent_(String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[​﻿]/g, '').replace(/[ \t]+\n/g, '\n').trim(); }
-function bimg_(u) { u = ent_(u); return /pstatic\.net/.test(u) ? u.replace(/\?type=[^&]*/, '') + '?type=w966' : u; }
+function bimg_(u) { u = ent_(u).replace('//blogthumb.pstatic.net/', '//mblogthumb-phinf.pstatic.net/').replace('//postfiles.pstatic.net/', '//mblogthumb-phinf.pstatic.net/'); return /pstatic\.net/.test(u) ? u.replace(/\?type=[^&]*/, '') + '?type=w966' : u; }
 function blogList_() {
   var cache = CacheService.getScriptCache(), hit = cache.get('blogList');
   if (hit) return JSON.parse(hit);
