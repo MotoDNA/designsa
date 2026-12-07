@@ -698,6 +698,7 @@ function cfData(f){var v=function(n){var e=f.elements[n];return String((e&&e.val
  var ms=[v('e')&&('이메일: '+v('e')),v('bt')&&('건물: '+v('bt')),v('st')&&('공간 상황: '+v('st')),v('s')&&('공사 범위: '+v('s')),xs.length&&('확장 공사: '+xs.join(', ')),v('w')&&('창호 교체: '+v('w')),v('src')&&('알게 된 경로: '+v('src'))].filter(Boolean).map(function(x){return '· '+x}).join('\n');
  return {action:'contact',nm:v('n'),ph:v('t'),ct:v('c'),apt:v('a'),py:v('p'),wh:wh,bd:'',ms:ms,src:'홈페이지'+(v('src')?' · '+v('src'):''),hp:v('website'),t:Number(f.getAttribute('data-t'))||0}}
 function sendForm(f){var st=document.getElementById('cfSt'),bt=f.querySelector('button[type=submit]'),d=cfData(f),fl=cfFiles(f);
+ var pd=String(d.ph).replace(/\D/g,'');if(!/^0\d{8,10}$/.test(pd)){st.style.color='#B42318';st.textContent='연락처를 숫자로 정확히 적어 주세요. 예) 010-1234-5678';var ti=f.elements.t;if(ti)ti.focus();return false}
  if(API_URL){var big=fl.reduce(function(a,x){return a+(/pdf|hei/.test(x.type)||/\.hei[cf]$/i.test(x.name)?x.size:Math.min(x.size,2500000))},0);
   if(big>24*1024*1024){st.style.color='#B42318';st.textContent='파일이 너무 커요(합계 24MB까지). 파일 수를 줄여 주세요.';return false}
   bt.disabled=true;bt.textContent=fl.length?'파일 올리는 중…':'보내는 중…';st.textContent='';
