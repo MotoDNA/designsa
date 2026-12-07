@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- frame-guard --><style id="fg">html{display:none}</style><script>if(self===top){var g=document.getElementById("fg");g.parentNode.removeChild(g);}else{top.location=self.location;}</script><meta name="referrer" content="no-referrer">
+<!-- frame-guard --><style id="fg">html{display:none}
+.nav,.nav a,.nav a .ko,.nav .cap,.reqbtn{font-family:'Nanum Gothic',sans-serif}
+</style><script>if(self===top){var g=document.getElementById("fg");g.parentNode.removeChild(g);}else{top.location=self.location;}</script><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -9,7 +11,7 @@
 <link rel="icon" type="image/png" href="img/logo2-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400&family=Nanum+Gothic:wght@400;700;800&display=swap">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -246,14 +248,14 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .nav .cap{font-size:10.5px;letter-spacing:.18em;margin:20px 12px 8px}
 .nav a{justify-content:flex-start;gap:10px;min-height:46px}
-.nav a .en{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.06em;min-width:74px;color:#F4EFE7}
+.nav a .en{font-family:'Nanum Gothic',sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em;min-width:96px;color:#F4EFE7}
 .nav a .ko{font-size:12.5px;color:#A79E92;letter-spacing:.02em;flex:1}
 .nav a.sub{min-height:38px;padding-left:22px}
 .nav a.sub .dot{color:#6E665C;font-size:12px;min-width:16px}
 .nav a.sub .ko{font-size:13px;color:#CFC8BE}
 .nav a[aria-current=page] .en,.nav a[aria-current=page] .ko,.nav a[aria-current=page] .dot{color:#1C1A18}
 #title .ten{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.25em;letter-spacing:.06em;margin-right:10px;color:#8A7A62}
-@media(max-width:720px){.nav a .en{font-size:16px;min-width:0}.nav a .ko{flex:none}.nav a.sub{padding-left:12px}.nav a.sub .dot{display:none}}
+@media(max-width:720px){.nav a .en{font-size:13px;min-width:0}.nav a .ko{flex:none}.nav a.sub{padding-left:12px}.nav a.sub .dot{display:none}}
 
 .reqwrap{padding:4px 14px 16px}
 .reqbtn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:#C9AE84;color:#1C1A18;font-size:14px;font-weight:700;letter-spacing:.04em;text-decoration:none;border:1px solid #C9AE84}
@@ -374,7 +376,7 @@ var BANDS=[['30','30평대'],['40','40평대'],['50','50평대'],['60','60평 �
 
 /* 메뉴: 홈페이지와 같은 순서 */
 var MENU=[
-  ['home','한눈에 보기','현재 상태와 저장 기록',0,0,'Overview'],
+  ['home','한눈에 보기','현재 상태와 저장 기록',0,0,'OVERVIEW'],
   ['cap','HOMEPAGE · 홈페이지 메뉴'],
   ['hero','첫 화면','메인 슬라이드 사진과 큰 제목',0,0,'Home'],
   ['about','소개','회사 소개 · 대표 디자이너 · 숫자 4칸',0,0,'About'],
@@ -385,7 +387,7 @@ var MENU=[
   ['blog','블로그','네이버 블로그 글이 자동으로 올라와요',0,0,'Blog'],
   ['cap','SETTINGS · 설정'],
   ['request','자동수정요청','디자인·기능 수정을 제작사(디엔에이랩스)에 요청하기'],
-  ['pw','비밀번호 설정','관리자 비밀번호 바꾸기',0,0,'Password']
+  ['pw','비밀번호 설정','관리자 비밀번호 바꾸기',0,0,'PASSWORD']
 ];
 /* 제작사 수정요청 접수 화면 (고객 전용 주소, 들어갈 때 비밀번호 필요) */
 
@@ -557,7 +559,7 @@ V.home=function(b){
 
 /* ================= 디자인SA 전용 ================= */
 MENU=[
-  ['home','한눈에 보기','현재 상태와 저장 기록',0,0,'Overview'],
+  ['home','한눈에 보기','현재 상태와 저장 기록',0,0,'OVERVIEW'],
   ['cap','HOMEPAGE · 홈페이지 메뉴'],
   ['about','회사소개','회사 소개 페이지',0,0,'ABOUT'],
   ['works','시공사례','현장 목록 · 현장별 글과 사진',0,0,'WORKS'],
@@ -569,7 +571,7 @@ MENU=[
   ['insta','인스타그램','인스타그램 게시물 페이지',0,0,'INSTAGRAM'],
   ['cap','SETTINGS · 설정'],
   ['request','자동수정요청','디자인·기능 수정을 제작사(디엔에이랩스)에 요청하기'],
-  ['pw','비밀번호 설정','관리자 비밀번호 바꾸기',0,0,'Password']
+  ['pw','비밀번호 설정','관리자 비밀번호 바꾸기',0,0,'PASSWORD']
 ];
 var TXL={};
 function prepDef(){DEF.tx={};for(var k in (DEF.TXD||{})){var m=TXL[k]||{l:k};DEF.tx[k]={d:DEF.TXD[k],l:m.l,one:m.one,big:m.big,page:m.page,at:m.at};}}
