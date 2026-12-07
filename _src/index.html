@@ -905,7 +905,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()})
 var PREVIEW=/[?&]preview/.test(location.search);
 window.SA_DEFAULTS=function(){return JSON.parse(JSON.stringify({P:DEFC.P,ORDER:DEFC.ORDER,DIM:DEFC.DIM,HX:HX}))};
 window.SA_PREVIEW=function(draft,page,sel){applyContent(draft||{});
- var cur=location.hash||'',tg=page==='home'?'#a':page==='works'?'#a-works':page==='contact'?'#a-contact':page&&P[page]?'#a-'+page:page?'#a-works':(/^#a/.test(cur)?cur:'#a');
+ var cur=location.hash||'',tg=page==='home'?'#a':page==='works'?'#a-works':page==='contact'?'#a-contact':page==='about'?'#a-about':page&&P[page]?'#a-'+page:page?'#a-works':(/^#a/.test(cur)?cur:'#a');
  if(cur!==tg)history.replaceState(null,'',tg);render();
  if(sel)setTimeout(function(){var el=document.querySelector(sel);if(el){el.scrollIntoView({block:'center'});el.classList.add('sa-hl');setTimeout(function(){el.classList.remove('sa-hl')},1600)}},80)};
 /* ---- 시작: 서버에서 최신 내용을 받아 그림 (3초 안에 안 오면 기억해 둔 내용) ---- */
