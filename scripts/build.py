@@ -192,6 +192,9 @@ def static_page(path, title, desc, body, ldtag):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{O}{path}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="디자인SA 인테리어">
@@ -238,17 +241,17 @@ async def main():
     wl = ', '.join('%s %s' % (P[i]['name'], P[i]['py'].replace('PY', '평')) for i in ids[:4])
     meta = {
         '/': ('디자인SA 인테리어ㅣ공식 홈페이지ㅣ서울 지역 전문',
-              '일상의 방식과 취향을 담은 오래도록 만족할 수 있는 공간을 만듭니다. 2006년 서울 마포 망원동에서 시작한 디자인SA의 아파트·빌라 전체 리모델링 사례와 고객 리뷰를 확인하세요.', None,
+              '일상의 방식과 취향을 담아 오래 만족하는 공간을 만듭니다. 2006년 마포 망원동 디자인SA의 아파트·빌라 리모델링 사례와 리뷰.', None,
               ld({"@type": "WebPage", "@id": O + '/#page', "url": O + '/', "name": "디자인SA 인테리어 공식 홈페이지", "isPartOf": {"@id": O + '/#website'}, "about": {"@id": ORG_ID}})),
         '/about/': ('디자인SA 소개 · 자주 묻는 질문 | 서울 마포 망원동 인테리어',
-                    '2006년 서울 마포구 망원동에서 시작한 디자인SA 인테리어 소개. 시공 지역, 주로 하는 공사, 비용 구간, 상담 방법을 오늘의집 계약 고객 리뷰 15건 기준으로 정리했습니다.', None,
+                    '2006년 마포 망원동에서 시작한 디자인SA 소개. 시공 지역, 주요 공사, 비용 구간, 상담 방법을 정리했습니다.', None,
                     None),
         '/works/': ('시공 사례 | 디자인SA 인테리어 (서울 아파트 리모델링)',
-                    '디자인SA가 시공한 서울 아파트 전체 리모델링 사례를 평형별로 볼 수 있습니다. ' + wl + ' 등 현장 사진과 조명 연출을 확인하세요.', None,
+                    '디자인SA가 시공한 서울 아파트 전체 리모델링 사례를 평형별로 모았습니다. 현장 사진과 조명 연출을 확인하세요.', None,
                     ld(crumbs(('홈', '/'), ('시공 사례', '/works/')), {"@type": "CollectionPage", "@id": O + '/works/#page', "url": O + '/works/', "name": "디자인SA 시공 사례", "isPartOf": {"@id": O + '/#website'},
                        "hasPart": [{"@type": "WebPage", "url": O + '/works/%s/' % i, "name": P[i]['name'] + ' ' + P[i]['py'].replace('PY', '평')} for i in ids]})),
         '/contact/': ('상담 신청 | 디자인SA 인테리어 (02-335-0086)',
-                      '디자인SA 인테리어 상담 신청. 전화 02-335-0086, 휴대폰 010-3252-0086, 서울특별시 마포구 월드컵로29길 27, 1층(망원동). 단지명과 평형을 남겨 주시면 연락드립니다.', None,
+                      '디자인SA 인테리어 상담 신청. 전화 02-335-0086, 마포구 월드컵로29길 27(망원동). 단지명과 평형을 남겨 주세요.', None,
                       ld(crumbs(('홈', '/'), ('상담 신청', '/contact/')), {"@type": "ContactPage", "@id": O + '/contact/#page', "url": O + '/contact/', "about": {"@id": ORG_ID}})),
         '/insta/': ('인스타그램 | 디자인SA 인테리어', '디자인SA 인스타그램(@design_sa_interior) 최근 게시물입니다.', None, ld(), ),
         '/naver-blog/': ('블로그 | 디자인SA 인테리어', '디자인SA 네이버 블로그(blog.naver.com/design_sa_) 최근 글입니다.', None, ld(), ),
@@ -263,7 +266,7 @@ async def main():
         pyeong = p['py'].replace('PY', '평')
         meta['/works/%s/' % i] = (
             '%s %s 인테리어 | 디자인SA (%s)' % (p['name'], pyeong, p['area']),
-            '%s %s %s %s 전체 리모델링 시공 사례. %s. 디자인SA(서울 마포 망원동)가 시공했습니다.' % (p['area'], p['name'], pyeong, p['type'], p['line']),
+            '%s %s %s 리모델링. %s. 디자인SA 시공 사례' % (p['name'], pyeong, p['type'].split(' ')[0], p['line']),
             img_abs(p['img']),
             ld(crumbs(('홈', '/'), ('시공 사례', '/works/'), (p['name'] + ' ' + pyeong, '/works/%s/' % i)),
                {"@type": "WebPage", "@id": O + '/works/%s/#page' % i, "url": O + '/works/%s/' % i, "name": p['name'] + ' ' + pyeong + ' 인테리어',
